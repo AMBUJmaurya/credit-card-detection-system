@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Upload Dataset - Credit Card Fraud Detection{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="h3 mb-0">
+                        <i class="fas fa-upload text-primary me-2"></i>
+                        Upload Dataset
+                    </h1>
+                    <p class="text-muted mb-0">Upload transaction datasets for training ML models</p>
+                </div>
+                <a href="{% url 'dataset_list' %}" class="btn btn-outline-primary">
+                    <i class="fas fa-list me-1"></i>View All Datasets
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-file-upload me-2"></i>Upload Dataset File
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        {{ form|crispy }}
+                        
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-upload me-2"></i>Upload Dataset
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-info-circle me-2"></i>Dataset Requirements
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <h6 class="text-primary">
+                            <i class="fas fa-file-alt me-1"></i>Supported Formats
+                        </h6>
+                        <ul class="text-muted small">
+                            <li>CSV files (.csv)</li>
+                            <li>Excel files (.xlsx, .xls)</li>
+                            <li>Maximum file size: 10MB</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <h6 class="text-primary">
+                            <i class="fas fa-columns me-1"></i>Required Columns
+                        </h6>
+                        <p class="text-muted small">
+                            Your dataset must include an <code>is_fraud</code> column with binary values (0/1 or True/False) 
+                            to indicate which transactions are fraudulent.
+                        </p>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <h6 class="text-primary">
+                            <i class="fas fa-chart-bar me-1"></i>Recommended Features
+                        </h6>
+                        <ul class="text-muted small">
+                            <li>Transaction amount</li>
+                            <li>Merchant information</li>
+                            <li>Location data</li>
+                            <li>Card type</li>
+                            <li>Transaction date/time</li>
+                            <li>Distance metrics</li>
+                            <li>Transaction characteristics</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="alert alert-info">
+                        <i class="fas fa-lightbulb me-2"></i>
+                        <strong>Tip:</strong> 
+                        <a href="{% url 'generate_sample_dataset' %}" class="alert-link">Generate a sample dataset</a> 
+                        to see the expected format.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

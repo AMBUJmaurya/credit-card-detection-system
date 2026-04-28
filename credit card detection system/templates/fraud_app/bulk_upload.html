@@ -1,0 +1,139 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Bulk Upload - Credit Card Fraud Detection{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="h3 mb-0">
+                        <i class="fas fa-upload text-primary me-2"></i>
+                        Bulk Transaction Upload
+                    </h1>
+                    <p class="text-muted mb-0">Upload multiple transactions for batch fraud detection</p>
+                </div>
+                <a href="{% url 'transaction_list' %}" class="btn btn-outline-primary">
+                    <i class="fas fa-list me-1"></i>View All Transactions
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-file-csv me-2"></i>Upload CSV File
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        {{ form|crispy }}
+                        
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-upload me-2"></i>Upload and Process
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-info-circle me-2"></i>File Requirements
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <h6 class="text-primary">
+                            <i class="fas fa-file-alt me-1"></i>Required Format
+                        </h6>
+                        <p class="text-muted small">
+                            Upload a CSV file with the following required columns:
+                        </p>
+                        <ul class="text-muted small">
+                            <li><code>amount</code> - Transaction amount</li>
+                            <li><code>merchant_name</code> - Name of the merchant</li>
+                            <li><code>merchant_category</code> - Category of merchant</li>
+                            <li><code>card_type</code> - Type of card (visa, mastercard, etc.)</li>
+                            <li><code>city</code> - City where transaction occurred</li>
+                            <li><code>state</code> - State/province</li>
+                            <li><code>country</code> - Country</li>
+                            <li><code>transaction_date</code> - Date and time of transaction</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <h6 class="text-primary">
+                            <i class="fas fa-plus-circle me-1"></i>Optional Columns
+                        </h6>
+                        <ul class="text-muted small">
+                            <li><code>distance_from_home</code> - Distance from home location</li>
+                            <li><code>distance_from_last_transaction</code> - Distance from last transaction</li>
+                            <li><code>ratio_to_median_purchase_price</code> - Ratio to median purchase price</li>
+                            <li><code>repeat_retailer</code> - Boolean (true/false)</li>
+                            <li><code>used_chip</code> - Boolean (true/false)</li>
+                            <li><code>used_pin_number</code> - Boolean (true/false)</li>
+                            <li><code>online_order</code> - Boolean (true/false)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="alert alert-info">
+                        <i class="fas fa-download me-2"></i>
+                        <strong>Need a sample?</strong> 
+                        <a href="{% url 'generate_sample_dataset' %}" class="alert-link">Generate sample dataset</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card mt-3">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-cogs me-2"></i>Processing Information
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <h6 class="text-primary">
+                            <i class="fas fa-clock me-1"></i>Processing Time
+                        </h6>
+                        <p class="text-muted small">
+                            Processing time depends on the number of transactions. 
+                            Typically 1-2 seconds per 100 transactions.
+                        </p>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <h6 class="text-primary">
+                            <i class="fas fa-shield-alt me-1"></i>Security
+                        </h6>
+                        <p class="text-muted small">
+                            Card numbers are automatically hashed. Only transaction metadata 
+                            is stored and analyzed for fraud detection.
+                        </p>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <h6 class="text-primary">
+                            <i class="fas fa-brain me-1"></i>ML Analysis
+                        </h6>
+                        <p class="text-muted small">
+                            If an active ML model is available, each transaction will be 
+                            automatically analyzed for fraud probability.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

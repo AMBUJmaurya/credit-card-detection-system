@@ -1,0 +1,193 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Single Transaction Detection - Credit Card Fraud Detection{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="h3 mb-0">
+                        <i class="fas fa-search text-primary me-2"></i>
+                        Single Transaction Fraud Detection
+                    </h1>
+                    <p class="text-muted mb-0">Analyze individual transactions for potential fraud</p>
+                </div>
+                <a href="{% url 'transaction_list' %}" class="btn btn-outline-primary">
+                    <i class="fas fa-list me-1"></i>View All Transactions
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-credit-card me-2"></i>Transaction Details
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        <div class="row">
+                            <!-- Transaction Details -->
+                            <div class="col-md-6">
+                                <h6 class="text-primary mb-3">
+                                    <i class="fas fa-info-circle me-1"></i>Transaction Information
+                                </h6>
+                                <div class="mb-3">
+                                    {{ form.amount|as_crispy_field }}
+                                </div>
+                                <div class="mb-3">
+                                    {{ form.merchant_name|as_crispy_field }}
+                                </div>
+                                <div class="mb-3">
+                                    {{ form.merchant_category|as_crispy_field }}
+                                </div>
+                                <div class="mb-3">
+                                    {{ form.transaction_date|as_crispy_field }}
+                                </div>
+                            </div>
+                            
+                            <!-- Card and Location Details -->
+                            <div class="col-md-6">
+                                <h6 class="text-primary mb-3">
+                                    <i class="fas fa-map-marker-alt me-1"></i>Card & Location
+                                </h6>
+                                <div class="mb-3">
+                                    {{ form.card_type|as_crispy_field }}
+                                </div>
+                                <div class="mb-3">
+                                    {{ form.city|as_crispy_field }}
+                                </div>
+                                <div class="mb-3">
+                                    {{ form.state|as_crispy_field }}
+                                </div>
+                                <div class="mb-3">
+                                    {{ form.country|as_crispy_field }}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <hr>
+                        
+                        <!-- Additional Features -->
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6 class="text-primary mb-3">
+                                    <i class="fas fa-chart-line me-1"></i>Additional Features
+                                </h6>
+                                <div class="mb-3">
+                                    {{ form.distance_from_home|as_crispy_field }}
+                                </div>
+                                <div class="mb-3">
+                                    {{ form.distance_from_last_transaction|as_crispy_field }}
+                                </div>
+                                <div class="mb-3">
+                                    {{ form.ratio_to_median_purchase_price|as_crispy_field }}
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <h6 class="text-primary mb-3">
+                                    <i class="fas fa-toggle-on me-1"></i>Transaction Characteristics
+                                </h6>
+                                <div class="mb-3">
+                                    <div class="form-check">
+                                        {{ form.repeat_retailer }}
+                                        <label class="form-check-label" for="{{ form.repeat_retailer.id_for_label }}">
+                                            Repeat Retailer
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <div class="form-check">
+                                        {{ form.used_chip }}
+                                        <label class="form-check-label" for="{{ form.used_chip.id_for_label }}">
+                                            Used Chip
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <div class="form-check">
+                                        {{ form.used_pin_number }}
+                                        <label class="form-check-label" for="{{ form.used_pin_number.id_for_label }}">
+                                            Used PIN Number
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <div class="form-check">
+                                        {{ form.online_order }}
+                                        <label class="form-check-label" for="{{ form.online_order.id_for_label }}">
+                                            Online Order
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-search me-2"></i>Analyze for Fraud
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-info-circle me-2"></i>How It Works
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <h6 class="text-primary">
+                            <i class="fas fa-brain me-1"></i>ML Analysis
+                        </h6>
+                        <p class="text-muted small">
+                            Our machine learning model analyzes multiple factors including transaction amount, 
+                            location, merchant type, and behavioral patterns to detect potential fraud.
+                        </p>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <h6 class="text-primary">
+                            <i class="fas fa-shield-alt me-1"></i>Security Features
+                        </h6>
+                        <p class="text-muted small">
+                            Card numbers are automatically hashed for security. Only transaction metadata 
+                            is used for fraud detection analysis.
+                        </p>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <h6 class="text-primary">
+                            <i class="fas fa-chart-bar me-1"></i>Risk Assessment
+                        </h6>
+                        <p class="text-muted small">
+                            The system provides a fraud probability score and confidence level based on 
+                            historical patterns and ML model predictions.
+                        </p>
+                    </div>
+                    
+                    <div class="alert alert-info">
+                        <i class="fas fa-lightbulb me-2"></i>
+                        <strong>Tip:</strong> More accurate results are obtained when all fields are filled, 
+                        especially location and transaction characteristics.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

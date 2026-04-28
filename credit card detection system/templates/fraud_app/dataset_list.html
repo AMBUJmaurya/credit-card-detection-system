@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+
+{% block title %}Datasets - Credit Card Fraud Detection{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="h3 mb-0">
+                        <i class="fas fa-database text-primary me-2"></i>
+                        Datasets
+                    </h1>
+                    <p class="text-muted mb-0">Manage transaction datasets for ML model training</p>
+                </div>
+                <div>
+                    <a href="{% url 'generate_sample_dataset' %}" class="btn btn-outline-success me-2">
+                        <i class="fas fa-magic me-1"></i>Generate Sample
+                    </a>
+                    <a href="{% url 'dataset_upload' %}" class="btn btn-primary">
+                        <i class="fas fa-plus me-1"></i>Upload Dataset
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-list me-2"></i>Uploaded Datasets
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% if datasets %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Description</th>
+                                    <th>Records</th>
+                                    <th>Fraud %</th>
+                                    <th>File Size</th>
+                                    <th>Uploaded</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for dataset in datasets %}
+                                <tr>
+                                    <td>
+                                        <strong>{{ dataset.name }}</strong>
+                                    </td>
+                                    <td>
+                                        <small class="text-muted">{{ dataset.description|truncatechars:50 }}</small>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-primary">{{ dataset.total_records }}</span>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="progress me-2" style="width: 60px; height: 8px;">
+                                                <div class="progress-bar bg-danger" 
+                                                     style="width: {{ dataset.fraud_percentage }}%"></div>
+                                            </div>
+                                            <small>{{ dataset.fraud_percentage|floatformat:1 }}%</small>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <small>{{ dataset.file_size|filesizeformat }}</small>
+                                    </td>
+                                    <td>
+                                        <small>{{ dataset.uploaded_at|date:"M d, Y" }}</small>
+                                        <br>
+                                        <small class="text-muted">by {{ dataset.uploaded_by.username }}</small>
+                                    </td>
+                                    <td>
+                                        {% if dataset.is_processed %}
+                                            <span class="badge bg-success">
+                                                <i class="fas fa-check me-1"></i>Processed
+                                            </span>
+                                        {% else %}
+                                            <span class="badge bg-warning">
+                                                <i class="fas fa-clock me-1"></i>Processing
+                                            </span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <div class="btn-group" role="group">
+                                            <a href="{{ dataset.file.url }}" class="btn btn-sm btn-outline-primary" 
+                                               title="Download" target="_blank">
+                                                <i class="fas fa-download"></i>
+                                            </a>
+                                            {% if dataset.is_processed %}
+                                            <a href="{% url 'train_model' %}?dataset={{ dataset.id }}" 
+                                               class="btn btn-sm btn-outline-success" title="Train Model">
+                                                <i class="fas fa-brain"></i>
+                                            </a>
+                                            {% endif %}
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-5">
+                        <i class="fas fa-database fa-3x text-muted mb-3"></i>
+                        <h5 class="text-muted">No datasets uploaded yet</h5>
+                        <p class="text-muted">Upload a dataset to start training ML models for fraud detection.</p>
+                        <div>
+                            <a href="{% url 'generate_sample_dataset' %}" class="btn btn-outline-success me-2">
+                                <i class="fas fa-magic me-1"></i>Generate Sample Dataset
+                            </a>
+                            <a href="{% url 'dataset_upload' %}" class="btn btn-primary">
+                                <i class="fas fa-upload me-1"></i>Upload Dataset
+                            </a>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

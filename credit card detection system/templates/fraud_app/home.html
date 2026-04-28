@@ -1,0 +1,271 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Credit Card Fraud Detection{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="h3 mb-0">
+                        <i class="fas fa-shield-alt text-primary me-2"></i>
+                        Credit Card Fraud Detection System
+                    </h1>
+                    <p class="text-muted mb-0">Advanced machine learning-powered fraud detection platform</p>
+                </div>
+                {% if user.is_authenticated %}
+                <div>
+                    <a href="{% url 'single_transaction_detection' %}" class="btn btn-primary me-2">
+                        <i class="fas fa-search me-1"></i> Detect Fraud
+                    </a>
+                    <a href="{% url 'bulk_upload' %}" class="btn btn-outline-primary">
+                        <i class="fas fa-upload me-1"></i> Bulk Upload
+                    </a>
+                </div>
+                {% else %}
+                <div>
+                    <a href="{% url 'login' %}" class="btn btn-primary me-2">Login</a>
+                    <a href="{% url 'register' %}" class="btn btn-outline-primary">Register</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    {% if user.is_authenticated %}
+    <!-- Statistics Cards -->
+    <div class="row mb-4">
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card stat-card h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-title text-white-50">Total Transactions</h6>
+                            <h2 class="mb-0 text-white">{{ total_transactions|default:0 }}</h2>
+                        </div>
+                        <div class="text-white-50">
+                            <i class="fas fa-credit-card fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card stat-card fraud h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-title text-white-50">Fraudulent</h6>
+                            <h2 class="mb-0 text-white">{{ fraud_transactions|default:0 }}</h2>
+                            <small class="text-white-50">{{ fraud_percentage|default:0 }}% of total</small>
+                        </div>
+                        <div class="text-white-50">
+                            <i class="fas fa-exclamation-triangle fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card stat-card legitimate h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-title text-white-50">Legitimate</h6>
+                            <h2 class="mb-0 text-white">{{ legitimate_transactions|default:0 }}</h2>
+                        </div>
+                        <div class="text-white-50">
+                            <i class="fas fa-check-circle fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card stat-card h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-title text-white-50">Total Amount</h6>
+                            <h2 class="mb-0 text-white">${{ total_amount|default:0|floatformat:0 }}</h2>
+                        </div>
+                        <div class="text-white-50">
+                            <i class="fas fa-dollar-sign fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-bolt me-2"></i>Quick Actions
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <a href="{% url 'single_transaction_detection' %}" class="btn btn-outline-primary w-100">
+                                <i class="fas fa-search fa-2x mb-2"></i><br>
+                                Single Transaction<br>Detection
+                            </a>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <a href="{% url 'bulk_upload' %}" class="btn btn-outline-success w-100">
+                                <i class="fas fa-upload fa-2x mb-2"></i><br>
+                                Bulk Transaction<br>Upload
+                            </a>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <a href="{% url 'dataset_upload' %}" class="btn btn-outline-info w-100">
+                                <i class="fas fa-database fa-2x mb-2"></i><br>
+                                Upload Dataset<br>for Training
+                            </a>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <a href="{% url 'train_model' %}" class="btn btn-outline-warning w-100">
+                                <i class="fas fa-brain fa-2x mb-2"></i><br>
+                                Train New<br>ML Model
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Transactions -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-clock me-2"></i>Recent Transactions
+                    </h5>
+                    <a href="{% url 'transaction_list' %}" class="btn btn-sm btn-outline-primary">View All</a>
+                </div>
+                <div class="card-body">
+                    {% if recent_transactions %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Transaction ID</th>
+                                    <th>Amount</th>
+                                    <th>Merchant</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for transaction in recent_transactions %}
+                                <tr>
+                                    <td>
+                                        <code>{{ transaction.transaction_id|truncatechars:12 }}</code>
+                                    </td>
+                                    <td>${{ transaction.amount }}</td>
+                                    <td>{{ transaction.merchant_name|truncatechars:20 }}</td>
+                                    <td>{{ transaction.transaction_date|date:"M d, Y H:i" }}</td>
+                                    <td>
+                                        {% if transaction.is_fraud %}
+                                            <span class="badge bg-danger">
+                                                <i class="fas fa-exclamation-triangle me-1"></i>Fraud
+                                            </span>
+                                        {% else %}
+                                            <span class="badge bg-success">
+                                                <i class="fas fa-check me-1"></i>Legitimate
+                                            </span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <a href="{% url 'transaction_detail' transaction.transaction_id %}" 
+                                           class="btn btn-sm btn-outline-primary">
+                                            <i class="fas fa-eye"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-4">
+                        <i class="fas fa-inbox fa-3x text-muted mb-3"></i>
+                        <h5 class="text-muted">No transactions yet</h5>
+                        <p class="text-muted">Start by uploading some transaction data or performing a single detection.</p>
+                        <a href="{% url 'single_transaction_detection' %}" class="btn btn-primary">
+                            <i class="fas fa-plus me-1"></i>Add First Transaction
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <!-- Welcome Section for Non-Authenticated Users -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body text-center py-5">
+                    <i class="fas fa-shield-alt fa-5x text-primary mb-4"></i>
+                    <h2 class="mb-3">Welcome to FraudGuard</h2>
+                    <p class="lead text-muted mb-4">
+                        Advanced credit card fraud detection powered by machine learning.<br>
+                        Protect your transactions with state-of-the-art AI algorithms.
+                    </p>
+                    <div class="row justify-content-center">
+                        <div class="col-md-4 mb-3">
+                            <div class="card h-100">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-brain fa-3x text-primary mb-3"></i>
+                                    <h5>ML-Powered Detection</h5>
+                                    <p class="text-muted">Advanced machine learning algorithms for accurate fraud detection</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="card h-100">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-chart-line fa-3x text-success mb-3"></i>
+                                    <h5>Real-time Analytics</h5>
+                                    <p class="text-muted">Comprehensive analytics and reporting for fraud patterns</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="card h-100">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-lock fa-3x text-warning mb-3"></i>
+                                    <h5>Secure & Private</h5>
+                                    <p class="text-muted">Your data is protected with industry-standard security measures</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <a href="{% url 'register' %}" class="btn btn-primary btn-lg me-3">
+                            <i class="fas fa-user-plus me-2"></i>Get Started
+                        </a>
+                        <a href="{% url 'login' %}" class="btn btn-outline-primary btn-lg">
+                            <i class="fas fa-sign-in-alt me-2"></i>Sign In
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %} 

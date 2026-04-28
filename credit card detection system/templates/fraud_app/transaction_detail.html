@@ -1,0 +1,281 @@
+{% extends 'base.html' %}
+
+{% block title %}Transaction Detail - Credit Card Fraud Detection{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="h3 mb-0">
+                        <i class="fas fa-credit-card text-primary me-2"></i>
+                        Transaction Details
+                    </h1>
+                    <p class="text-muted mb-0">Transaction ID: {{ transaction.transaction_id }}</p>
+                </div>
+                <div>
+                    <a href="{% url 'transaction_list' %}" class="btn btn-outline-primary me-2">
+                        <i class="fas fa-arrow-left me-1"></i>Back to List
+                    </a>
+                    <a href="{% url 'single_transaction_detection' %}" class="btn btn-primary">
+                        <i class="fas fa-plus me-1"></i>New Transaction
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Transaction Information -->
+        <div class="col-lg-8">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-info-circle me-2"></i>Transaction Information
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <table class="table table-borderless">
+                                <tr>
+                                    <td><strong>Transaction ID:</strong></td>
+                                    <td><code>{{ transaction.transaction_id }}</code></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Amount:</strong></td>
+                                    <td><span class="h5 text-primary">${{ transaction.amount }}</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Merchant:</strong></td>
+                                    <td>{{ transaction.merchant_name }}</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Category:</strong></td>
+                                    <td><span class="badge bg-secondary">{{ transaction.merchant_category }}</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Card Type:</strong></td>
+                                    <td><span class="badge bg-info">{{ transaction.card_type|title }}</span></td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="col-md-6">
+                            <table class="table table-borderless">
+                                <tr>
+                                    <td><strong>Date & Time:</strong></td>
+                                    <td>{{ transaction.transaction_date|date:"F d, Y H:i" }}</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Location:</strong></td>
+                                    <td>{{ transaction.city }}, {{ transaction.state }}, {{ transaction.country }}</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Created:</strong></td>
+                                    <td>{{ transaction.created_at|date:"M d, Y H:i" }}</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Updated:</strong></td>
+                                    <td>{{ transaction.updated_at|date:"M d, Y H:i" }}</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Uploaded By:</strong></td>
+                                    <td>{{ transaction.uploaded_by.username|default:"System" }}</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Features -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-chart-line me-2"></i>Additional Features
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <table class="table table-borderless">
+                                <tr>
+                                    <td><strong>Distance from Home:</strong></td>
+                                    <td>
+                                        {% if transaction.distance_from_home %}
+                                            {{ transaction.distance_from_home|floatformat:2 }} miles
+                                        {% else %}
+                                            <span class="text-muted">Not specified</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Distance from Last Transaction:</strong></td>
+                                    <td>
+                                        {% if transaction.distance_from_last_transaction %}
+                                            {{ transaction.distance_from_last_transaction|floatformat:2 }} miles
+                                        {% else %}
+                                            <span class="text-muted">Not specified</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Ratio to Median Purchase:</strong></td>
+                                    <td>
+                                        {% if transaction.ratio_to_median_purchase_price %}
+                                            {{ transaction.ratio_to_median_purchase_price|floatformat:2 }}x
+                                        {% else %}
+                                            <span class="text-muted">Not specified</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="col-md-6">
+                            <table class="table table-borderless">
+                                <tr>
+                                    <td><strong>Repeat Retailer:</strong></td>
+                                    <td>
+                                        {% if transaction.repeat_retailer %}
+                                            <span class="badge bg-success">Yes</span>
+                                        {% else %}
+                                            <span class="badge bg-secondary">No</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Used Chip:</strong></td>
+                                    <td>
+                                        {% if transaction.used_chip %}
+                                            <span class="badge bg-success">Yes</span>
+                                        {% else %}
+                                            <span class="badge bg-secondary">No</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Used PIN:</strong></td>
+                                    <td>
+                                        {% if transaction.used_pin_number %}
+                                            <span class="badge bg-success">Yes</span>
+                                        {% else %}
+                                            <span class="badge bg-secondary">No</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Online Order:</strong></td>
+                                    <td>
+                                        {% if transaction.online_order %}
+                                            <span class="badge bg-warning">Yes</span>
+                                        {% else %}
+                                            <span class="badge bg-secondary">No</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fraud Detection Results -->
+        <div class="col-lg-4">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-shield-alt me-2"></i>Fraud Detection Results
+                    </h5>
+                </div>
+                <div class="card-body text-center">
+                    {% if transaction.is_fraud %}
+                        <div class="alert alert-danger">
+                            <i class="fas fa-exclamation-triangle fa-3x mb-3"></i>
+                            <h4 class="text-danger">FRAUD DETECTED</h4>
+                            <p class="mb-0">This transaction has been flagged as potentially fraudulent.</p>
+                        </div>
+                    {% else %}
+                        <div class="alert alert-success">
+                            <i class="fas fa-check-circle fa-3x mb-3"></i>
+                            <h4 class="text-success">LEGITIMATE</h4>
+                            <p class="mb-0">This transaction appears to be legitimate.</p>
+                        </div>
+                    {% endif %}
+
+                    {% if transaction.fraud_probability %}
+                        <div class="mb-3">
+                            <h6>Fraud Probability</h6>
+                            <div class="progress mb-2" style="height: 25px;">
+                                <div class="progress-bar {% if transaction.is_fraud %}bg-danger{% else %}bg-success{% endif %}" 
+                                     style="width: {{ transaction.fraud_probability|floatformat:0 }}%">
+                                    {{ transaction.fraud_probability|floatformat:1 }}%
+                                </div>
+                            </div>
+                            <small class="text-muted">
+                                {% if transaction.fraud_probability > 80 %}
+                                    Very High Risk
+                                {% elif transaction.fraud_probability > 60 %}
+                                    High Risk
+                                {% elif transaction.fraud_probability > 40 %}
+                                    Medium Risk
+                                {% elif transaction.fraud_probability > 20 %}
+                                    Low Risk
+                                {% else %}
+                                    Very Low Risk
+                                {% endif %}
+                            </small>
+                        </div>
+                    {% endif %}
+
+                    {% if transaction.ml_model_used %}
+                        <div class="mb-3">
+                            <h6>ML Model Used</h6>
+                            <p class="text-muted">{{ transaction.ml_model_used }}</p>
+                        </div>
+                    {% endif %}
+
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>
+                        <strong>Note:</strong> This analysis is based on machine learning predictions and should be reviewed by security personnel.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detection History -->
+            {% if detection_results %}
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-history me-2"></i>Detection History
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% for result in detection_results %}
+                    <div class="border-bottom pb-2 mb-2">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>{{ result.model_used.name }}</strong>
+                                <br>
+                                <small class="text-muted">{{ result.created_at|date:"M d, Y H:i" }}</small>
+                            </div>
+                            <div class="text-end">
+                                {% if result.predicted_fraud %}
+                                    <span class="badge bg-danger">Fraud</span>
+                                {% else %}
+                                    <span class="badge bg-success">Legitimate</span>
+                                {% endif %}
+                                <br>
+                                <small class="text-muted">{{ result.confidence_score|floatformat:1 }}% confidence</small>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %} 
